@@ -1,14 +1,31 @@
+require('dotenv').config();
+
+
+
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var mongoose = require('mongoose');
+var db = require('./config/db');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
 var app = express();
 
+// Connect to MongoDB
+mongoose.connect(db.MONGODB_URI);
+
+mongoose.connection.on('connected', function () {
+  console.log('Connected to MongoDB');
+});
+
+mongoose.connection.on('error', function (err) {
+  console.log('Error connecting to MongoDB: ' , err); 
+})
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
