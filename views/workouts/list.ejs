@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<%- include('../partials/nav') %>
+
+<div class="container mt-5">
+    <h1><%= title %></h1>
+
+    <p>Total Workouts: <%= workoutList.length %></p>
+
+    <% workoutList.forEach(function(workout) { %>
+        <p><%= workout.exercise %></p>
+    <% }); %>
+
+</div>
+
+<%- include('../partials/footer') %>
