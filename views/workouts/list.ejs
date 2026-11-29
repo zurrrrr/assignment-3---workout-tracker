@@ -2,7 +2,14 @@
 <%- include('../partials/nav') %>
 
 <div class="container mt-5">
-    <h1><%= title %></h1>
+    <h1 class="fw-bold">Workout Log</h1>
+
+    <p>Track and manage your progress</p>
+
+    <a href="/workouts/add" class="btn btn-liftlab mb-3">
+        + Add Workout
+    </a>
+    
 
     <p>Total Workouts: <%= workoutList.length %></p>
 

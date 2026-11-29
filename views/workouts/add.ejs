@@ -1,14 +1,16 @@
 <%- include('../partials/header') %>
 <%- include('../partials/nav') %>
 
-<div class="container mt-5">
+<div class="container mt-5 mb-5">
+    <h1 class="fw-bold">Add Workout</h1>
+    <p class="text-muted"> Record your latest workout!</p>
     <div class="row">
         <div class="offset-md-3 col-md-6">
 
 
             <h1><%= title %></h1>
 
-            <form method="POST" action="/workouts/add">
+            <form method="POST" action="/workouts/add"></form>
 
                 <div class="form-group mb-3">
                     <label for="exercise">Exercise</label>
@@ -42,11 +44,11 @@
                     <input type="date" class="form-control" id="date" name="date" required>
                 </div>
 
-                <button class="btn btn-primary" type="submit">
-                    Submit
+                <button class="btn btn-liftlab" type="submit">
+                    Add Workout
                 </button>
 
-                <a class="btn btn-warning" href="/workouts">
+                <a class="btn btn-secondary" href="/workouts">
                     Cancel
                 </a>
 
