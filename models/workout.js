@@ -1,3 +1,5 @@
+//Data types and workkout schema
+
 var mongoose = require('mongoose');
 
 var workoutSchema = new mongoose.Schema({

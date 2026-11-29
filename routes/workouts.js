@@ -1,3 +1,5 @@
+//CRUD OPERATION
+
 var express = require('express');
 var router = express.Router();
 
@@ -5,6 +7,7 @@ var Workout = require('../models/workout');
 
 router.get('/', async (req, res, next) => {
   try {
+    // Retrieves all the data recorded in MongoDb 
     const workouts = await Workout.find();
 
     res.render('workouts/list', {
@@ -17,6 +20,7 @@ router.get('/', async (req, res, next) => {
     }
 });
 
+// Displays the form to add a new workout
 router.get('/add', async (req, res, next) => {
   try {
     res.render('workouts/add', {
@@ -28,6 +32,7 @@ router.get('/add', async (req, res, next) => {
   }
 });
 
+// Collects user input and creates a new record
 router.post('/add', async (req, res, next) => {
   try {
     let newWorkout = new Workout({
@@ -46,6 +51,7 @@ router.post('/add', async (req, res, next) => {
   }
 });
 
+// Retrieves the selected workout 
 router.get('/edit/:id', async (req, res, next) => {
   try {
     let id = req.params.id;
@@ -61,6 +67,7 @@ router.get('/edit/:id', async (req, res, next) => {
   }
 });
 
+// Updates the selected workout with new information the user provides
 router.post('/edit/:id', async (req, res, next) => {
   try {
     let id= req.params.id;
@@ -86,6 +93,7 @@ router.post('/edit/:id', async (req, res, next) => {
   router.post('/delete/:id', async (req, res, next) => {
     try {
       let id = req.params.id;
+      // Deletes the workout requested by the user
       await Workout.deleteOne({ _id: id });
       res.redirect('/workouts');
     }

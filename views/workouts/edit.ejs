@@ -1,3 +1,5 @@
+<!-- Allows the user to edit any workouts they recorded-->
+
 <form method="POST" action="/workouts/edit/<%= workout._id %>">
     <input type="text" class="form-control" id="exercise" name="exercise" value="<%= workout.exercise %>" required>
     <input type="text" class="form-control" id="muscleGroup" name="muscleGroup" value="<%= workout.muscleGroup %>" required>
