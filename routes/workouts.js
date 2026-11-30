@@ -21,7 +21,7 @@ router.get('/', async (req, res, next) => {
 });
 
 // Displays the form to add a new workout
-router.get('/add', async (req, res, next) => {
+router.get('/add', requireAuth, async (req, res, next) => {
   try {
     res.render('workouts/add', {
         title: 'Add Workout'
@@ -33,7 +33,7 @@ router.get('/add', async (req, res, next) => {
 });
 
 // Collects user input and creates a new record
-router.post('/add', async (req, res, next) => {
+router.post('/add', requireAuth, async (req, res, next) => {
   try {
     let newWorkout = new Workout({
       exercise: req.body.exercise,
@@ -52,7 +52,7 @@ router.post('/add', async (req, res, next) => {
 });
 
 // Retrieves the selected workout 
-router.get('/edit/:id', async (req, res, next) => {
+router.get('/edit/:id', requireAuth, async (req, res, next) => {
   try {
     let id = req.params.id;
     let workout = await Workout.findById(id);
@@ -68,7 +68,7 @@ router.get('/edit/:id', async (req, res, next) => {
 });
 
 // Updates the selected workout with new information the user provides
-router.post('/edit/:id', async (req, res, next) => {
+router.post('/edit/:id', requireAuth, async (req, res, next) => {
   try {
     let id= req.params.id;
 
@@ -90,7 +90,7 @@ router.post('/edit/:id', async (req, res, next) => {
   }
 });
 
-  router.post('/delete/:id', async (req, res, next) => {
+  router.post('/delete/:id', requireAuth, async (req, res, next) => {
     try {
       let id = req.params.id;
       // Deletes the workout requested by the user
@@ -101,5 +101,12 @@ router.post('/edit/:id', async (req, res, next) => {
       next(error);
     }
 });
+
+function requireAuth(req,res,next) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.redirect('/auth/login');
+}
 
 module.exports = router;

@@ -13,6 +13,27 @@
             <li class="nav-item">
                 <a class="nav-link" href="/workouts">Workouts</a>
             </li>
+
+            <% if (user) { %>
+                <li class="nav-item">
+                    <span class="nav-link">
+                        Welcome, <%= user.displayName %>
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <form method="POST" action="/auth/logout">
+                        <button type="submit" class="btn btn-liftlab">
+                            Logout
+                        </button>
+                    </form>
+                </li>
+            <% } else { %>
+                <li class="nav-item">
+                    <a href="/auth/login" class="btn btn-liftlab">
+                    Login</a>
+                </li>
+            <% } %>
+            
         </ul>
 
     </div>

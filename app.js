@@ -1,8 +1,10 @@
 require('dotenv').config();
 
 
-
-
+var passport = require('passport');
+var session = require('express-session');
+var MongoStore = require('connect-mongo').MongoStore;
+require('./config/passport');
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -13,6 +15,7 @@ var db = require('./config/db');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var authRouter = require('./routes/auth');
 
 var workoutsRouter = require('./routes/workouts');
 
@@ -38,9 +41,31 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.set('trust proxy', 1);
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  store: MongoStore.create({
+    mongoUrl: db.MONGODB_URI
+  }),
+  cookie: {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax'
+  }
+}));
+
+app.use(passport.initialize());
+app.use(passport.session());
+app.use((req,res,next) => {
+  res.locals.user = req.user || null;
+  next();
+});
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/workouts', workoutsRouter);
+app.use('/auth', authRouter)
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));

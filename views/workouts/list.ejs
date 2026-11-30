@@ -8,10 +8,13 @@
 
     <p>Track and manage your progress</p>
 
+
     <!-- Allows the user to add a workout -->
-    <a href="/workouts/add" class="btn btn-liftlab mb-3">
-        + Add Workout
-    </a>
+    <% if (user) { %> 
+        <a href="/workouts/add" class="btn btn-liftlab mb-3">
+            + Add Workout
+        </a>
+    <% } %>
     
 
     <p>Total Workouts: <%= workoutList.length %></p>
@@ -25,7 +28,9 @@
                     <th>Reps</th>
                     <th>Weight</th>
                     <th>Date</th>
-                    <th>Actions</th>
+                    <% if (user) { %>
+                        <th>Actions</th>
+                    <% } %>
                 </tr>
             </thead>
             <tbody>
@@ -36,13 +41,15 @@
                         <td><%= workout.reps %></td>
                         <td><%= workout.weight %></td>
                         <td><%= workout.date.toISOString().split('T')[0] %></td>
-                        <td>
-                            <a href="/workouts/edit/<%= workout._id %>" class=" btn btn-primary">Edit</a>
-                            <form method="POST" action="/workouts/delete/<%= workout._id %>" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this workout?');">
-                                <button type="submit" class="btn btn-danger">Delete</button>
+                        <% if (user) { %> 
+                            <td>
+                                <a href="/workouts/edit/<%= workout._id %>" class=" btn btn-primary">Edit</a>
+                                <form method="POST" action="/workouts/delete/<%= workout._id %>" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this workout?');">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
 
-                            </form>
-                        </td>
+                                </form>
+                            </td>
+                        <% } %>
                     </tr>
                 <% }); %>
             </tbody>
